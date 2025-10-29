@@ -28,37 +28,24 @@ It supports both **direct entries** and **tag-based** definitions (using `#`).
 #### 🧩 Example Implementation
 
 ```java
-// Registering a FloatMapDataLoader for block temperatures
-public static final FloatMapDataLoader<Block> BLOCK_TEMPERATURES =
-    new FloatMapDataLoader<>(MODID, "blocks/temperatures", Registries.BLOCK);
+// Registering a FloatMapDataLoader for block mass
+public static final FloatMapDataLoader<Block> BLOCK_MASS =
+    new FloatMapDataLoader<>(MODID, "blocks/mass", Registries.BLOCK);
 ```
-
 Then, register your loaders during the data reload event:
 
 ```java
-forgeEventBus.addListener(CROWNS::onAddReloadListeners);
-DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> CROWNSClient.clientRegister(modEventBus));
+forgeEventBus.addListener(onAddReloadListeners);
 
 public static void onAddReloadListeners(AddReloadListenerEvent event) {
-    event.addListener(CROWNS.BLOCK_TEMPERATURES);
-    event.addListener(CROWNS.BLOCK_RESILIENCE);
-    event.addListener(CROWNS.BLOCK_CONDUCTION);
-
-    event.addListener(CROWNS.FLUID_TEMPERATURES);
-    event.addListener(CROWNS.FLUID_RESILIENCE);
-    event.addListener(CROWNS.FLUID_CONDUCTION);
-
-    event.addListener(CROWNS.BIOME_TEMPERATURES);
+    event.addListener(BLOCK_MASS);
 }
 ```
-
-Once registered, values can be safely retrieved anywhere:
-
+Once registered, values can be retrieved anywhere:
 ```java
-float defaultT = CROWNS.BIOME_TEMPERATURES.getValue(biome.value(), 300f);
+float blockMass = BLOCK_MASS.getValue(blockState.getBlock(), 1000f);
 ```
-
-This will return the temperature defined in datapacks, or fall back to the default (`300f`) if no entry exists.
+This returns the mass defined in datapacks, or falls back to the default (1000f) if not found.
 
 ---
 
