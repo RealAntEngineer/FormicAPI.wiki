@@ -114,16 +114,6 @@ float value = table.evaluate(25f, 1.5f); // Bilinear interpolation
 
 ---
 
-## 🧠 Summary
-
-| Utility                           | Type | Key Feature                              |
-| --------------------------------- | ---- | ---------------------------------------- |
-| `OneDTabulatedFunction`           | 1D   | Simple interpolation over sampled data   |
-| `ReversibleOneDTabulatedFunction` | 1D   | Supports both forward and inverse lookup |
-| `TwoDTabulatedFunction`           | 2D   | Bilinear interpolation across a grid     |
-
----
-
 🔗 **Related Pages:**
 
 * [Data Loaders](./DataLoaders) — load tabulated datasets from datapacks
