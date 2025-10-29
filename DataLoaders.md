@@ -17,37 +17,52 @@ Too use an instance of said loader you need to make a json file in data/<floatma
 
 #### 🧩 Example Implementation
 
-```java
-// Registering a FloatMapDataLoader for block mass
-public static final FloatMapDataLoader<Block> BLOCK_MASS =
-    new FloatMapDataLoader<>(MODID, "blocks/mass", Registries.BLOCK);
-```
-Then, register your loaders during the data reload event:
+---
+
+### 🔹 Improved Example Implementation
 
 ```java
-forgeEventBus.addListener(onAddReloadListeners);
+// Example: Registering a FloatMapDataLoader for block hardness values
+public static final FloatMapDataLoader<Block> BLOCK_HARDNESS =
+    new FloatMapDataLoader<>("modid", "blocks/hardness", Registries.BLOCK);
+
+// Register your loader during the data reload event
+forgeEventBus.addListener(FormicDataLoaders::onAddReloadListeners);
 
 public static void onAddReloadListeners(AddReloadListenerEvent event) {
-    event.addListener(BLOCK_MASS);
+    event.addListener(BLOCK_HARDNESS);
+}
+
+// Example usage: get the hardness of a block, with a fallback value
+public static float getBlockHardness(BlockState state) {
+    // Default hardness = 1.0f
+    return BLOCK_HARDNESS.getValue(state.getBlock(), 1.0f);
 }
 ```
-Once registered, values can be retrieved anywhere:
-```java
-float blockMass = BLOCK_MASS.getValue(blockState.getBlock(), 1000f);
-```
-This returns the mass defined in datapacks, or falls back to the default (1000f) if not found.
 
-#### ✅ Example JSON
+#### ✅ Example JSON (`data/modid/float_map/blocks/hardness.json`)
+
 ```json
 {
   "replace": false,
   "values": {
-    "#minecraft:stone_ore_replaceables": 295.15,
-    "minecraft:lava": 4000.0,
-    "minecraft:water": 293.15
+    "#minecraft:stone_ore_replaceables": 3.0,
+    "minecraft:stone": 5.0,
+    "minecraft:dirt": 0.5,
+    "minecraft:obsidian": 50.0,
+    "minecraft:air": 0.0
   }
 }
 ```
+
+---
+
+### 💡 Notes:
+
+1. **Tag support**: Use `#` to apply the same value to multiple blocks in a tag.
+2. **Fallback value**: Always provide a default value when retrieving, in case the block isn’t defined in your JSON.
+3. **Use cases**: Block mass, hardness, thermal conductivity, radiation absorption — any property that can be mapped numerically.
+
 ---
 
 ### 🔹 `TwoDTabulatedFunctionLoader`
