@@ -1,7 +1,7 @@
 ---
 
 
-# 🧮 Math Utilities
+# 🧮 Tabulated Functions
 
 The **Formic API** provides a set of mathematical utilities for handling **tabulated functions** — functions defined by discrete data points and evaluated via interpolation.
 These utilities are essential for physics simulations, thermodynamic tables, and any situation where continuous formulas are too complex or unknown.
