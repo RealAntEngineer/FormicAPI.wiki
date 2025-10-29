@@ -13,17 +13,7 @@ A generic data loader that associates `float` values with entries from any **Min
 
 It supports both **direct entries** and **tag-based** definitions (using `#`).
 
-#### ✅ Example JSON
-```json
-{
-  "replace": false,
-  "values": {
-    "#minecraft:stone_ore_replaceables": 295.15,
-    "minecraft:lava": 4000.0,
-    "minecraft:water": 293.15
-  }
-}
-````
+Too use an instance of said loader you need to make a json file in data/<floatmap_namespace>/<registry_namespace>/<registry_path>/<floatmap_path>.json
 
 #### 🧩 Example Implementation
 
@@ -47,6 +37,17 @@ float blockMass = BLOCK_MASS.getValue(blockState.getBlock(), 1000f);
 ```
 This returns the mass defined in datapacks, or falls back to the default (1000f) if not found.
 
+#### ✅ Example JSON
+```json
+{
+  "replace": false,
+  "values": {
+    "#minecraft:stone_ore_replaceables": 295.15,
+    "minecraft:lava": 4000.0,
+    "minecraft:water": 293.15
+  }
+}
+```
 ---
 
 ### 🔹 `TwoDTabulatedFunctionLoader`
