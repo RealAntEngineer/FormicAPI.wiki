@@ -93,14 +93,6 @@ float T = pressureTemperature.getInverseF(2500f); // Inverse: T ≈ 50
 A two-dimensional tabulated function f(x, y) defined over a grid of sampled data.
 The function uses bilinear interpolation to evaluate smooth intermediate values.
 
-Perfect for:
-
- - Pressure/temperature/density surfaces
-
- - Reaction rate tables
-
- - Atmospheric or fluid simulation datasets
-
 ### ⚙️ Constructors
 ```java
 public TwoDTabulatedFunction(
