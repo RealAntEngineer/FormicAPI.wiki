@@ -13,7 +13,7 @@ A generic data loader that associates `float` values with entries from any **Min
 
 It supports both **direct entries** and **tag-based** definitions (using `#`).
 
-Too use an instance of said loader you need to make a json file in data/<floatmap_namespace>/<registry_namespace>/<registry_path>/<floatmap_path>.json
+Too use an instance of said loader you need to make a json file in data/<floatmap_namespace>/float_map/<registry_namespace>/<registry_path>/<floatmap_path>.json
 
 #### 🧩 Example Implementation
 
