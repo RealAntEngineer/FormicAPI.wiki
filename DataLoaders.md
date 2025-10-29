@@ -17,10 +17,6 @@ Too use an instance of said loader you need to make a json file in data/<floatma
 
 #### 🧩 Example Implementation
 
----
-
-### 🔹 Improved Example Implementation
-
 ```java
 // Example: Registering a FloatMapDataLoader for block hardness values
 public static final FloatMapDataLoader<Block> BLOCK_HARDNESS =
