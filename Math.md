@@ -101,7 +101,7 @@ Perfect for:
 
  - Atmospheric or fluid simulation datasets
 
-###⚙️ Constructors
+### ⚙️ Constructors
 ```java
 public TwoDTabulatedFunction(
     TreeMap<Float, TreeMap<Float, Float>> table,
@@ -113,7 +113,7 @@ public TwoDTabulatedFunction(
 
 Creates a function directly from a nested table.
 
-###🧩 Static Helper: populate
+### 🧩 Static Helper: populate
 ```java
 public static TwoDTabulatedFunction populate(
     BiFunction<Float, Float, Float> f,
