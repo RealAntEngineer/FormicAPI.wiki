@@ -90,28 +90,59 @@ float T = pressureTemperature.getInverseF(2500f); // Inverse: T ≈ 50
 
 ## 🔹 `TwoDTabulatedFunction`
 
-Represents a **two-dimensional** tabulated surface `f(x, y)` — ideal for simulations like:
+A two-dimensional tabulated function f(x, y) defined over a grid of sampled data.
+The function uses bilinear interpolation to evaluate smooth intermediate values.
 
-* Pressure as a function of temperature and density
-* Reaction rates across two parameters
-* Terrain, atmosphere, or fluid property maps
+Perfect for:
 
-### 🧩 Example Usage
+Pressure/temperature/density surfaces
 
+Reaction rate tables
+
+Atmospheric or fluid simulation datasets
+
+⚙️ Constructors
 ```java
-TwoDTabulatedFunction table = new TwoDTabulatedFunction(
-    new float[]{0, 50, 100},          // X-axis (temperature)
-    new float[]{0, 1, 2},             // Y-axis (density)
-    new float[][]{
-        {1.0f, 1.5f, 2.0f},           // f(x=0)
-        {2.0f, 2.5f, 3.0f},           // f(x=50)
-        {3.0f, 3.5f, 4.0f}            // f(x=100)
-    }
-);
-
-float value = table.evaluate(25f, 1.5f); // Bilinear interpolation
+public TwoDTabulatedFunction(
+    TreeMap<Float, TreeMap<Float, Float>> table,
+    float xStep, float yStep,
+    StepMode xMode, StepMode yMode,
+    boolean clamp
+)
 ```
 
+Creates a function directly from a nested table.
+
+🧩 Static Helper: populate
+```java
+public static TwoDTabulatedFunction populate(
+    BiFunction<Float, Float, Float> f,
+    float xStart, float yStart,
+    float xEnd, float yEnd,
+    int xNbr, int yNbr,
+    StepMode xMode, StepMode yMode,
+    boolean clamp
+)
+```
+
+Generates a regular 2D table by sampling a mathematical function over a defined grid.
+This is ideal for generating simulation data procedurally at runtime or during data generation.
+
+## ✅ Example Usage
+```java
+// Example: f(x, y) = x * y (a simple plane)
+TwoDTabulatedFunction table = TwoDTabulatedFunction.populate(
+    (x, y) -> x * y,          // Function definition
+    0f, 0f,                   // Start (x, y)
+    10f, 10f,                 // End (x, y)
+    11, 11,                   // Grid resolution
+    StepMode.LINEAR,          // Step mode for X
+    StepMode.LINEAR,          // Step mode for Y
+    true                      // Clamp to bounds
+);
+
+float result = table.evaluate(5.5f, 3.2f); // Interpolates ≈ 17.6
+```
 ---
 
 🔗 **Related Pages:**
