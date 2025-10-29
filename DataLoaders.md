@@ -57,14 +57,6 @@ public static float getBlockHardness(BlockState state) {
 
 ---
 
-### 💡 Notes:
-
-1. **Tag support**: Use `#` to apply the same value to multiple blocks in a tag.
-2. **Fallback value**: Always provide a default value when retrieving, in case the block isn’t defined in your JSON.
-3. **Use cases**: Block mass, hardness, thermal conductivity, radiation absorption — any property that can be mapped numerically.
-
----
-
 ### 🔹 `TwoDTabulatedFunctionLoader`
 
 Loads **2D tabulated functions** from datapacks, allowing interpolation of numerical models such as thermodynamic surfaces or simulation data.
