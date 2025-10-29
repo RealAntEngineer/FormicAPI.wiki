@@ -82,16 +82,6 @@ This enables creating reusable simulation tables without manual JSON authoring.
 
 ---
 
-## 🧠 Summary
-
-| Loader                          | Purpose                               | Example Registry             | Use Case                              |
-| ------------------------------- | ------------------------------------- | ---------------------------- | ------------------------------------- |
-| `FloatMapDataLoader<T>`         | Maps floats to registry entries       | `Blocks`, `Fluids`, `Biomes` | Temperature, conductivity, resilience |
-| `TwoDTabulatedFunctionLoader`   | Loads tabulated 2D data               | –                            | Thermodynamic or simulation surfaces  |
-| `TwoDTabulatedFunctionProvider` | Generates tabulated 2D data (datagen) | –                            | Automatic dataset generation          |
-
----
-
 🔗 **Related Pages:**
 
 * [Math](./Math) — tabulated function logic and solvers
