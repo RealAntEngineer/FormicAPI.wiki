@@ -3,8 +3,7 @@
 
 # 🧮 Tabulated Functions
 
-The **Formic API** provides a set of mathematical utilities for handling **tabulated functions** — functions defined by discrete data points and evaluated via interpolation.
-These utilities are essential for physics simulations, thermodynamic tables, and any situation where continuous formulas are too complex or unknown.
+Mathematical utilities for handling **tabulated functions** — functions defined by discrete data points and evaluated via interpolation.
 
 ---
 
@@ -135,6 +134,57 @@ TwoDTabulatedFunction table = TwoDTabulatedFunction.populate(
 
 float result = table.evaluate(5.5f, 3.2f); // Interpolates ≈ 17.6
 ```
+
+# 🔹 `Solvers`
+
+A collection of **numerical methods** for finding roots, minima, and solving cubic equations.
+
+### ⚙️ Available Methods
+
+| Method           | Description                                                   |
+| ---------------- | ------------------------------------------------------------- |
+| `dichotomy`      | Finds a root of `f(x)` in `[a, b]` using the bisection method |
+| `gradientDecent` | Finds the minimum of a function via adaptive gradient descent |
+| `solveCubic`     | Solves cubic equations of the form `ax³ + bx² + cx + d = 0`   |
+
+
+### 🧩 Example: Root Finding with Dichotomy
+
+```java
+// Solve f(x) = 0 for f(x) = x^2 - 4 → roots at ±2
+float root = Solvers.dichotomy(
+    x -> x * x - 4,
+    0f, 5f,        // interval
+    1e-4f           // tolerance
+);
+
+System.out.println(root); // ≈ 2.0
+```
+
+### 🧩 Example: Minimization with Gradient Descent
+
+```java
+// Find the minimum of f(x) = (x - 3)^2
+float minimum = Solvers.gradientDecent(
+    x -> (x - 3f) * (x - 3f),
+    0f,       // start
+    0.1f,     // step size
+    1e-3f     // dx
+);
+
+System.out.println(minimum); // ≈ 3.0
+```
+
+### 🧩 Example: Solving a Cubic Equation
+
+```java
+// Solve 2x³ - 4x² - 22x + 24 = 0
+double[] roots = Solvers.solveCubic(2, -4, -22, 24);
+
+System.out.println(Arrays.toString(roots));
+// → [6.0, -1.999..., 2.0]
+```
+
 ---
 
 🔗 **Related Pages:**
